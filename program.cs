@@ -55,6 +55,7 @@ static void Main(string[] args)
                 GenerateStudentReport();
                 break;
             case 7:
+            Console.WriteLine("Thank You For Using the Student Registration System. Goodbye!");
                 return;
             default:
             //Error message if input wasnt between 1-7
