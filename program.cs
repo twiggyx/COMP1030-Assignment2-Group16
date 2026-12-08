@@ -197,6 +197,26 @@ static void CourseEnrollment()
             return;
         }
     }
+
+    //---------------------------------------------------------------------------------------------------//
+    //Display All Courses Section
+    static void DisplayAllCourses()
+    {
+        Console.WriteLine("List of Registered Courses:");
+        //loop through the courses list
+        foreach (Course course in courses)
+        {
+            //displaying each courses info
+            course.DisplayCourseInfo();
+            Console.WriteLine("------------------");
+        }
+        //if there are no courses in list, displaying error
+        if (courses.Count == 0)
+        {
+            Console.WriteLine("No courses registered in the system.");
+            return;
+        }
+    }
 }
     
 
