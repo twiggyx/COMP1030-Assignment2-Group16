@@ -1,4 +1,6 @@
-﻿public class Program{
+﻿using System.Text;
+public class Program{
+
 
 static List<Student> students = new List<Student>();
 static List<Course> courses = new List<Course>();
@@ -6,7 +8,60 @@ static List<Course> courses = new List<Course>();
 
 static void Main(string[] args)
 {
-    Console.WriteLine("Welcome to the Student Registration System!");
+//---------------------------------------------------------------------------------------------------//
+//Main Menu Section
+
+//Creating a loop to keep the program running until the user chooses to exit
+    while (true)
+    {
+        //building the main menu for the student registration system
+        Console.WriteLine("Welcome to the Student Registration System");
+        Console.WriteLine("1. Register Student");
+        Console.WriteLine("2. Add Course");
+        Console.WriteLine("3. Enroll Student in Course");
+        Console.WriteLine("4. Display All Students");
+        Console.WriteLine("5. Display All Courses");
+        Console.WriteLine("6. Generate Student Report");
+        Console.WriteLine("7. Exit");
+        Console.Write("Enter Your Choice: ");
+
+        string choice = Console.ReadLine();
+        int selection;
+        //checking for valid integer input
+        if (!int.TryParse(choice, out selection))
+        {
+            Console.WriteLine("Invalid input. Please enter a number between 1 and 7.");
+            continue;
+        }
+        //switch statement to handle the menu selection
+        switch (selection)
+        {
+            case 1:
+                RegisterStudent();
+                break;
+            case 2:
+                AddCourse();
+                break;
+            case 3:
+                CourseEnrollment();
+                break;
+            case 4:
+                DisplayAllStudents();
+                break;
+            case 5:
+                DisplayAllCourses();
+                break;
+            case 6:
+                GenerateStudentReport();
+                break;
+            case 7:
+                return;
+            default:
+            //Error message if input wasnt between 1-7
+                Console.WriteLine("Invalid option. Please select a number between 1 and 7.");
+                break;
+        }
+    }
 }
 
 static void RegisterStudent()
@@ -244,9 +299,14 @@ static void CourseEnrollment()
             //Displaying Report to Screen
             Console.WriteLine(reportBuilder.ToString());
         }
+        reportBuilder.AppendLine("===========================");
+        //If there are no students in the system display an error message
+        if (students.Count == 0)
+        {
+            Console.WriteLine("No students registered in the system.");
+            return;
+        }
     }
-
-
 }
     
 
