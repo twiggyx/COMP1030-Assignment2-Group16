@@ -33,7 +33,7 @@ public class Student
         get { return programName; }
         set { programName = value; }
     }
-    
+
     public Student(int id, string name, string studentEmail, string program)
     {
         studentID = id;
@@ -47,6 +47,7 @@ public class Student
         Console.WriteLine("Student Name: " + studentName);
         Console.WriteLine("Email: " + email);
         Console.WriteLine("Program: " + programName);
+        Console.WriteLine("Registered Courses: " + string.Join(", ", RegisteredCourses));
     }
 
     public void EnrollInCourse(string courseCode)

@@ -112,6 +112,8 @@ static void AddCourse()
 static void CourseEnrollment()
     {
         Console.WriteLine("Enter Student ID:");
+//-------------------------------------------------------------------------------------------------//
+//Student ID Checking
         int id;
     
         //checking for valid integer input of student ID
@@ -137,8 +139,11 @@ static void CourseEnrollment()
         Console.WriteLine("Student not found, please register the student first.");
         return;
      }
-    
-        Console.WriteLine("Student found: " + foundStudent.StudentName + ", Please enter the course code to enroll in:");
+
+        Console.WriteLine("Student found: " + foundStudent.StudentName);
+        Console.WriteLine("Enter Course Code to enroll in:");
+    //---------------------------------------------------------------------------------------------------------------------------//
+    //Course Code Checking and Enrollment
         string code = Console.ReadLine();
 
         //checking for empty course code input
@@ -172,6 +177,26 @@ static void CourseEnrollment()
         foundStudent.EnrollInCourse(foundCourse.CourseCode);
         Console.WriteLine($"Student enrolled in {foundCourse.CourseCode} successfully.");
         }
+
+//---------------------------------------------------------------------------------------------------//
+//Display All Students Information Section
+    static void DisplayAllStudents()
+    {
+        Console.WriteLine("List of Registered Students:");
+        //loop through the students list
+        foreach (Student student in students)
+        {
+            //displaying each students info
+            student.DisplayStudentInfo();
+            Console.WriteLine("------------------");
+        }
+        //if there are no students in list, displaying error
+        if (students.Count == 0)
+        {
+            Console.WriteLine("No students registered in the system.");
+            return;
+        }
+    }
 }
     
 
