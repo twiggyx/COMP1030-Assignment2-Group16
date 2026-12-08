@@ -1,0 +1,181 @@
+﻿public class Program{
+
+static List<Student> students = new List<Student>();
+static List<Course> courses = new List<Course>();
+
+
+static void Main(string[] args)
+{
+    Console.WriteLine("Welcome to the Student Registration System!");
+}
+
+static void RegisterStudent()
+{
+
+
+
+    Console.Write("Enter Student ID:");
+    int id;
+
+    if (!int.TryParse(Console.ReadLine(), out id))
+    {
+        Console.WriteLine("Invalid Student ID. Please give a valid ID.");
+        return;
+    }
+
+    foreach (Student student in students)
+    {
+        if (student.StudentID == id)
+        {
+            Console.WriteLine("Student ID already exists.");
+            return;
+        }
+    }
+
+    Console.Write("Enter Student Name:");
+    string name = Console.ReadLine();
+
+    Console.Write("Enter Email:");
+    string email = Console.ReadLine();
+
+    Console.Write("Enter Program:");
+    string program = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(name) ||
+        string.IsNullOrWhiteSpace(email) ||
+        string.IsNullOrWhiteSpace(program))
+    {
+        Console.WriteLine("Please give all student information");
+        return;
+    }
+
+    Student newStudent = new Student(id, name, email, program);
+
+    students.Add(newStudent);
+
+    Console.WriteLine("Student registration successfull");
+}
+
+
+
+static void AddCourse()
+{
+    Console.Write("Enter Course Code:");
+    string code = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(code))
+    {
+        Console.WriteLine("Course code cant be empty.");
+        return;
+    }
+
+    foreach (Course course in courses)
+    {
+        if (course.CourseCode == code)
+        {
+            Console.WriteLine("Course code already exists");
+            return;
+        }
+    }
+
+    Console.Write("Enter Course Name:");
+    string name = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(name))
+    {
+        Console.WriteLine("Course name cant be empty.");
+        return;
+    }
+
+    Console.Write("Enter Credits (1-6): ");
+    int credits;
+
+    if (!int.TryParse(Console.ReadLine(), out credits))
+    {
+        Console.WriteLine("Please enter a valid number.");
+        return;
+    }
+
+    if (credits < 1 || credits > 6)
+    {
+        Console.WriteLine("Credits must be between 1 and 6.");
+        return;
+    }
+
+    Course newCourse = new Course(code, name, credits);
+
+    courses.Add(newCourse);
+
+    Console.WriteLine("Course registration successfull");
+}
+
+static void CourseEnrollment()
+    {
+        Console.WriteLine("Enter Student ID:");
+        int id;
+    
+        //checking for valid integer input of student ID
+        if (!int.TryParse(Console.ReadLine(), out id))
+        {
+        //displaying error message for invalid inoput
+        Console.WriteLine("Invalid Student ID. Please give a valid ID.");
+        return;
+        }
+        //declaring student variable to hold the id being searched for
+        Student foundStudent = null;
+        //searching student id list for matching id entered
+        foreach (Student student in students)
+        {
+        if (student.StudentID == id)
+        {
+            //assigning the found student to the variable, breaking loop to avoid unnecessary iterations
+            foundStudent = student;
+            break;
+        }
+        }
+        if (foundStudent == null){
+        Console.WriteLine("Student not found, please register the student first.");
+        return;
+     }
+    
+        Console.WriteLine("Student found: " + foundStudent.StudentName + ", Please enter the course code to enroll in:");
+        string code = Console.ReadLine();
+
+        //checking for empty course code input
+        if (string.IsNullOrWhiteSpace(code))
+        {
+            Console.WriteLine("Course code cant be empty.");
+            return;
+        }
+
+        //declaring course variable to hold the course being searched for
+        Course foundCourse = null;
+        //searching course code list
+        foreach (Course course in courses)
+        {
+            //Checking if the course code matches courses lists codes
+        if (course.CourseCode == code)
+        {
+            //assigning found course code to variable and stopping the search loop
+            foundCourse = course;
+            break;
+        }
+        }
+        if (foundCourse == null)
+        {
+            //displaying error message if course code is not found in the list
+            Console.WriteLine("Course not found, please register the course first.");
+            return;
+        }
+    
+        //enrolling student in course if course code matches
+        foundStudent.EnrollInCourse(foundCourse.CourseCode);
+        Console.WriteLine($"Student enrolled in {foundCourse.CourseCode} successfully.");
+        }
+}
+    
+
+
+
+
+    
