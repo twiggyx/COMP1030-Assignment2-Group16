@@ -108,7 +108,8 @@ static void AddCourse()
 
     Console.WriteLine("Course registration successfull");
 }
-
+//---------------------------------------------------------------------------------------------------//
+//Course Enrollment Section
 static void CourseEnrollment()
     {
         Console.WriteLine("Enter Student ID:");
@@ -217,6 +218,35 @@ static void CourseEnrollment()
             return;
         }
     }
+
+    //---------------------------------------------------------------------------------------------------//
+    //Student Registration Report Generation Section
+    static void GenerateStudentReport()
+    {
+        //Creating new stringbuilder object to hold the report data
+        StringBuilder reportBuilder = new StringBuilder();
+        //default title
+        reportBuilder.AppendLine("===========================");
+        reportBuilder.AppendLine("Student Registration Report");
+        reportBuilder.AppendLine("===========================");
+        //looping through each student in list
+        foreach (Student student in students)
+        {
+            //Building personalized student report
+            reportBuilder.AppendLine($"Student ID: {student.StudentID}");
+            reportBuilder.AppendLine($"Student Name: {student.StudentName}");
+            reportBuilder.AppendLine($"Email: {student.Email}");
+            reportBuilder.AppendLine($"Program: {student.ProgramName}");
+            reportBuilder.AppendLine();
+            reportBuilder.AppendLine("Registered Courses:");
+            reportBuilder.AppendLine(string.Join(", ", student.RegisteredCourses));
+            reportBuilder.AppendLine("------------------");
+            //Displaying Report to Screen
+            Console.WriteLine(reportBuilder.ToString());
+        }
+    }
+
+
 }
     
 
